@@ -49,8 +49,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Sin el guion final del repositorio: Docker no acepta nombres que terminan en «-».
       - name: Nombre de la imagen en minúsculas
-        run: echo "IMAGEN=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+        run: echo "IMAGEN=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/amatista-api" >> "$GITHUB_ENV"
 
       - uses: docker/build-push-action@v6
         with:
