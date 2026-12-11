@@ -14,3 +14,8 @@ Thumbs.db
 rendimiento_tokens.json
 auditoria*.json
 rendimiento*.json
+
+# Secretos de otras bases (por ejemplo .env.supabase) y respaldos con datos personales
+.env.*
+!.env.example
+respaldo*/

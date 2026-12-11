@@ -33,7 +33,7 @@ from typing import Dict, Iterable, List, Optional, Sequence
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
-from sqlalchemy import TIMESTAMP, CheckConstraint, MetaData, Table, create_engine, func, inspect, select  # noqa: E402
+from sqlalchemy import TIMESTAMP, CheckConstraint, MetaData, Table, func, inspect, select  # noqa: E402
 from sqlalchemy.engine import Engine  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 from sqlalchemy.schema import CreateIndex, CreateTable  # noqa: E402
@@ -428,11 +428,14 @@ def registrar_linea_base(
 
 
 def _motor(url: Optional[str]) -> Engine:
-    """Engine de `url` si se indica; si no, el de la configuración del backend (backend/.env)."""
-    if url:
-        return create_engine(url)
+    """Engine de `url` si se indica; si no, el de la configuración del backend (backend/.env).
+
+    Con `url` de PostgreSQL respeta DB_ESQUEMA, igual que el backend.
+    """
     from database import conexion
 
+    if url:
+        return conexion.crear_motor_url(url)
     return conexion.motor()
 
 
