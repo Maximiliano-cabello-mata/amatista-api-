@@ -1,5 +1,7 @@
 # Dominio `amatista-3dt.tech` (10 de noviembre de 2026)
 
+> **Histórico.** Desde el 11 dic 2026 la VM de Oracle ya no existe; el despliegue actual está en [2026-12-11_azure_supabase.md](2026-12-11_azure_supabase.md).
+
 `amatista-3dt.tech` pasa a ser el dominio oficial. `amatista-3d.tech` sigue aceptado mientras convivan los dos.
 
 ```

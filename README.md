@@ -7,9 +7,9 @@ La API de [Amatista](https://amatista-3dt.tech): cuentas, progreso, contenido, c
 
 | Carpeta | Qué es |
 |---|---|
-| [`backend/`](backend/) | La aplicación FastAPI. `main.py` arma la aplicación; cada grupo de rutas vive en `api/`; los modelos en `database/`; los scripts de Oracle en `sql/` |
+| [`backend/`](backend/) | La aplicación FastAPI. `main.py` arma la aplicación; cada grupo de rutas vive en `api/`; los modelos en `database/`; los scripts SQL en `sql/` (`sql/postgresql/` para Supabase) |
 | [`backend/herramientas/`](backend/herramientas/) | Contenido, migración entre bases, administradores, rendimiento y auditoría |
-| [`despliegue/`](despliegue/) | El comando `amatista`, la unidad de systemd, Caddy y el script de actualización |
+| [`despliegue/`](despliegue/) | Histórico: el despliegue en la VM de Oracle (ya no existe). El actual es Azure + Supabase |
 | [`docs/`](docs/) | Base de datos y despliegue |
 
 ## Las API que sirve
@@ -63,13 +63,11 @@ venv/bin/python -m pytest -q
 
 Sin el repositorio de la web, nueve pruebas de contrato que leen las lecciones se saltan y dicen qué falta. Con `AMATISTA_WEB_DIR` apuntando al repositorio que contiene `frontend/` corren todas.
 
-## En la instancia de Oracle
+## En producción
 
-Un solo comando: [`despliegue/amatista`](despliegue/amatista). Guía: [docs/despliegue/2026-11-10_comando_amatista.md](docs/despliegue/2026-11-10_comando_amatista.md).
+Desde el 11 de diciembre de 2026 la API corre en Azure Container Apps y la base en Supabase (PostgreSQL, esquema `amatista`). Guía: [docs/despliegue/2026-12-11_azure_supabase.md](docs/despliegue/2026-12-11_azure_supabase.md).
 
-```bash
-amatista actualizar
-```
+La VM de Oracle se eliminó; `despliegue/` y las guías anteriores de `docs/despliegue/` quedan solo como historia.
 
 ## Historia
 
