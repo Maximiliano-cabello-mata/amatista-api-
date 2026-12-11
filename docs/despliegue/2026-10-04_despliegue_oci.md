@@ -1,5 +1,7 @@
 # Despliegue del backend en Oracle Cloud (OCI)
 
+> **Histórico.** Desde el 11 dic 2026 la VM de Oracle ya no existe; el despliegue actual está en [2026-12-11_azure_supabase.md](2026-12-11_azure_supabase.md).
+
 Guía para dejar la API de Amatista (FastAPI) funcionando en la VM ARM de OCI, con HTTPS, conectada a Oracle Autonomous Database y consumida por la PWA publicada en Cloudflare Pages. Es para quien administra el servidor. Cierra la parte de despliegue de la tarea T-031.
 
 Actualizado: 4 de octubre de 2026 (main en c730c0e)

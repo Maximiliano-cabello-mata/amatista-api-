@@ -1,5 +1,7 @@
 # El comando `amatista` y el paso a repositorios separados
 
+> **Histórico.** Desde el 11 dic 2026 la VM de Oracle ya no existe; el despliegue actual está en [2026-12-11_azure_supabase.md](2026-12-11_azure_supabase.md).
+
 Desde el 10 de noviembre de 2026 la API vive en este repositorio y el motor en [`amatista-motor-`](https://github.com/Maximiliano-cabello-mata/amatista-motor-). En la instancia de Oracle quedan como carpetas hermanas:
 
 ```text

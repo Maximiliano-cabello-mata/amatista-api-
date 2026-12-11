@@ -1,5 +1,7 @@
 # Actualizar Oracle y el servidor después de fusionar Hack4Edu (4 de noviembre de 2026)
 
+> **Histórico.** Desde el 11 dic 2026 la VM de Oracle ya no existe; el despliegue actual está en [2026-12-11_azure_supabase.md](2026-12-11_azure_supabase.md).
+
 Cómo dejar la base de Oracle y la API de producción al día con `main`, después de fusionar la PR de Hack4Edu: película, Geoda en la PWA, biblioteca de recursos, auditorías y app de escritorio.
 
 ## 0. Qué cambia en la base con esta fusión: nada

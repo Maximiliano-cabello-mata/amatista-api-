@@ -1,5 +1,7 @@
 # Despliegue público de Amatista en amatista-3d.tech
 
+> **Histórico.** Desde el 11 dic 2026 la VM de Oracle ya no existe; el despliegue actual está en [2026-12-11_azure_supabase.md](2026-12-11_azure_supabase.md).
+
 **Documentado:** 29 de octubre de 2026. **Evidencia operativa:** terminal de la VM y panel de Cloudflare compartidos durante los días 22–23 de octubre de 2026. Este registro describe una instalación realizada; no garantiza que la infraestructura mantenga el mismo estado después de esas comprobaciones.
 
 - **PWA pública:** https://amatista-3d.tech
