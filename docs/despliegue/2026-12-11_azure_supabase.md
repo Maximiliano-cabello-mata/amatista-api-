@@ -60,6 +60,10 @@ hay, `brevo-api-key`. Variables:
 | `AMATISTA_OCULTAR_DOCS` | `1` |
 | `GOOGLE_CLIENT_ID` | el de la web |
 
+Cola del diseñador 3D (en uso desde el 30-dic-2026; ver [`docs/api`](../api/README.md)): `AMATISTA_DISENADOR=1`,
+`AMATISTA_DISENADOR_NODOS` (`github:<sha256>`), `AMATISTA_DISENADOR_GITHUB` y
+`AMATISTA_DISENADOR_GITHUB_TOKEN` (`secretref:github-cola`). Para apagarla basta con quitar la primera.
+
 ## Actualizar
 
 1. Fusionar a `main`: el workflow publica `:<sha>` y `:latest`.
