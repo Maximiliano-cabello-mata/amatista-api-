@@ -64,12 +64,14 @@ def _administracion():
 
 
 def _datos():
-    """Routers de la API de datos: G7B siempre; la propuesta de nube solo con AMATISTA_PROPUESTA_NUBE=1."""
-    from api.datos import g7b, nube
+    """Routers de la API de datos: G7B siempre; la nube y el diseñador, solo si se activan por variable."""
+    from api.datos import disenador, g7b, nube
 
     # g7b: estado agregado G7B -> Geoda (sin Oracle). nube: propuesta Amatista
-    # Cloud, solo con AMATISTA_PROPUESTA_NUBE=1.
-    return (g7b.router,) + ((nube.router,) if os.getenv("AMATISTA_PROPUESTA_NUBE") == "1" else ())
+    # Cloud, solo con AMATISTA_PROPUESTA_NUBE=1. disenador: cola de objetos 3D,
+    # solo con AMATISTA_DISENADOR=1.
+    return ((g7b.router,) + ((nube.router,) if os.getenv("AMATISTA_PROPUESTA_NUBE") == "1" else ())
+            + ((disenador.router,) if os.getenv("AMATISTA_DISENADOR") == "1" else ()))
 
 
 APIS: Tuple[Api, ...] = (
@@ -86,8 +88,8 @@ APIS: Tuple[Api, ...] = (
         "Usuarios, contenido, sistema y auditoría. Solo profesores y administradores.",
         ("/api/admin",), _administracion),
     Api("datos", "API de datos",
-        "Estado agregado de G7B para Geoda y la propuesta de Blender en la nube.",
-        ("/api/g7b/v1", "/api/nube/v1"), _datos),
+        "Estado agregado de G7B para Geoda, la propuesta de Blender en la nube y la cola del diseñador 3D.",
+        ("/api/g7b/v1", "/api/nube/v1", "/api/disenador/v1"), _datos),
 )
 
 # El prefijo más largo gana: /api/addon/v1/... es del motor aunque /api sea de la plataforma.

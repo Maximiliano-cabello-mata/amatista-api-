@@ -129,7 +129,7 @@ CABECERAS_SEGURAS = {
 }
 # Respuestas con datos de una cuenta: nunca en cachés compartidas.
 RUTAS_PRIVADAS = ("/api/auth/", "/api/progreso", "/api/admin/", "/api/addon/v1/yo", "/api/addon/v1/mi-progreso",
-                  "/api/perfil", "/api/buzon")
+                  "/api/perfil", "/api/buzon", "/api/disenador/")
 
 
 @app.middleware("http")
